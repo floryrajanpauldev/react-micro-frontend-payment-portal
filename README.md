@@ -1,1 +1,1 @@
-# react-micro-frontend-payment-portal
+A Credit Card Payment Portal built with React, TypeScript, Webpack 5 Module Federation, and a monorepo architecture, featuring independently developed micro-frontends for authentication, payment creation, and payment management.
