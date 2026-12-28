@@ -11,7 +11,11 @@ const devConfig = {
         port: 3002,
         historyApiFallback: true,
         hot: true,
-        open: true
+        open: true,
+        headers: {
+            "Access-Control-Allow-Origin": "*",
+            "Cross-Origin-Resource-Policy": "cross-origin"
+        }
     }
 };
 

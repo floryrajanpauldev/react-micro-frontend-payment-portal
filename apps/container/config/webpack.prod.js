@@ -1,10 +1,12 @@
-
+import dotenv from "dotenv";
 import { merge } from "webpack-merge";
-import commonConfig from "./webpack.common.js";
+
+dotenv.config({ path: ".env.production" });
+
+const { default: commonConfig } = await import("./webpack.common.js");
 
 const prodConfig = {
     mode: "production",
-
     output: {
         filename: "[name].[contenthash].js"
     }
