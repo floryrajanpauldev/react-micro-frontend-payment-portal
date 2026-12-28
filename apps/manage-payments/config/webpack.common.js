@@ -2,6 +2,10 @@
 import path from "path";
 import { fileURLToPath } from "url";
 import HtmlWebpackPlugin from "html-webpack-plugin";
+import webpack from "webpack";
+
+const { ModuleFederationPlugin } = webpack.container;
+
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -32,6 +36,21 @@ const config = {
     plugins: [
         new HtmlWebpackPlugin({
             template: path.resolve(__dirname, "../public/index.html")
+        }),
+         new ModuleFederationPlugin({
+            name: "managePayments",
+            filename: "remoteEntry.js",
+            exposes: {
+                "./App": "./src/App.tsx"
+            },
+            shared: {
+                react: {
+                    singleton: true
+                },
+                "react-dom": {
+                    singleton: true
+                }
+            }
         })
     ]
 };
