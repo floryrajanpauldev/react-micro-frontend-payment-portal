@@ -1,22 +1,22 @@
 import { NavLink } from "react-router";
 import "./NavBar.css";
 
-function NavBar() {
+interface NavBarProps {
+    isAuthenticated: boolean;
+    userEmail: string;
+    onLogout: () => void;
+}
 
+function NavBar({ isAuthenticated, userEmail, onLogout }: NavBarProps) {
 
     return (
         <nav>
             <ul>
-                <li>
-                    <NavLink
-                        to="/auth"
-                        className={({ isActive }) =>
-                            isActive ? "active-link" : "nav-link"
-                        }
-                    >
-                        Auth
-                    </NavLink>
-                </li>
+                {!isAuthenticated && (
+                    <li>
+                        <NavLink to="/auth">Auth</NavLink>
+                    </li>
+                )}
                 <li>
                     <NavLink to="/make-payment"
                         className={({ isActive }) =>
@@ -29,6 +29,15 @@ function NavBar() {
                             isActive ? "active-link" : "nav-link"
                         }> Manage Payments</NavLink>
                 </li>
+                {isAuthenticated && (
+                    <>
+                        <li>{userEmail}</li>
+                        <li>
+
+                            <button onClick={onLogout}>Logout</button>
+                        </li>
+                    </>
+                )}
             </ul>
         </nav>
     )

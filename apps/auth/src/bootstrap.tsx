@@ -7,4 +7,9 @@ if (!rootElement) {
   throw new Error('Root element with id "root" was not found');
 }
 
-createRoot(rootElement).render(<App />);
+createRoot(rootElement).render(<App 
+ onLogin={(email, password) => {
+        console.log("Login submitted:", email);
+    }}
+
+/>);
