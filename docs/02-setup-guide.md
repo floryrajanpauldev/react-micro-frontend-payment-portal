@@ -122,3 +122,72 @@ After all four applications run independently, configure Module Federation.
 - No root `package.json` or npm workspaces.
 - No shared-types package.
 - Integration happens through Module Federation rather than direct application coupling.
+
+## Backend Setup
+
+The Payment Portal backend is a FastAPI application that provides REST API endpoints for payment operations.
+
+### Prerequisites
+
+- Python 3.10 or later
+- pip
+
+### 1. Navigate to the backend directory
+
+```bash
+cd backend
+```
+
+### 2. Create a virtual environment
+
+```bash
+python3 -m venv venv
+```
+
+### 3. Activate the virtual environment
+
+macOS / Linux:
+
+```bash
+source venv/bin/activate
+```
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Start the backend server
+
+```bash
+uvicorn main:app --reload --port 8001
+```
+
+The backend API will be available at:
+
+`http://localhost:8001`
+
+Interactive API documentation:
+
+`http://localhost:8001/docs`
+
+### Running the Complete Application
+
+Start each application in a separate terminal:
+
+| Application | Port |
+|---|---:|
+| Container | 3000 |
+| Auth | 3001 |
+| Make Payment | 3002 |
+| Manage Payments | 3003 |
+| FastAPI Backend | 8001 |
+
+Ensure the backend is running before testing payment creation, retrieval, or deletion.

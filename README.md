@@ -15,7 +15,15 @@ react-micro-frontend-payment-portal/
 │   ├── auth/
 │   ├── make-payment/
 │   └── manage-payments/
+├── backend/
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── schemas.py
+│   ├── requirements.txt
+│   └── README.md
 ├── docs/
+├── .gitignore
 └── README.md
 ```
 
